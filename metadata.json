@@ -1,0 +1,6 @@
+{
+  "name": "AI Viral Shorts Maker",
+  "description": "Turn long videos into viral 9:16 vertical shorts with AI highlight detection, smart face-tracking crop, and animated captions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

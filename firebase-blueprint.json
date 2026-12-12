@@ -1,0 +1,487 @@
+{
+  "entities": {
+    "Profile": {
+      "title": "Profile",
+      "description": "Public social profile without PII",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 30, "pattern": "^[a-z0-9._]{3,30}$" },
+        "bio": { "type": "string", "maxLength": 300 },
+        "website": { "type": "string", "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "isPrivate": { "type": "boolean" },
+        "isVerified": { "type": "boolean" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "postsCount": { "type": "integer" },
+        "isOnline": { "type": "boolean" },
+        "lastSeen": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "username", "isPrivate", "followersCount", "followingCount", "postsCount", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Owner-only PII record",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "dob": { "type": "string", "maxLength": 20 },
+        "fullName": { "type": "string", "maxLength": 80 },
+        "username": { "type": "string", "maxLength": 30, "pattern": "^[a-z0-9._]{3,30}$" },
+        "loginProvider": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "username", "createdAt", "updatedAt"]
+    },
+    "UsernameClaim": {
+      "title": "UsernameClaim",
+      "description": "Unique username reservation",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 30, "pattern": "^[a-z0-9._]{3,30}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "createdAt"]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "User privacy, notification, and appearance settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "isPrivate": { "type": "boolean" },
+        "whoCanFollow": { "type": "string", "enum": ["everyone", "approval"] },
+        "whoCanMessage": { "type": "string", "enum": ["everyone", "followers", "nobody"] },
+        "storyPrivacy": { "type": "string", "enum": ["everyone", "followers", "close_friends"] },
+        "notifyLikes": { "type": "boolean" },
+        "notifyComments": { "type": "boolean" },
+        "notifyFollowers": { "type": "boolean" },
+        "notifyMessages": { "type": "boolean" },
+        "notifyStories": { "type": "boolean" },
+        "themeMode": { "type": "string", "enum": ["dark", "light", "system"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "isPrivate", "whoCanFollow", "whoCanMessage", "storyPrivacy", "themeMode", "updatedAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Feed post or vertical reel",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorUsername": { "type": "string", "maxLength": 30 },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "authorPhoto": { "type": "string", "maxLength": 500 },
+        "isAuthorPrivate": { "type": "boolean" },
+        "caption": { "type": "string", "maxLength": 2200 },
+        "location": { "type": "string", "maxLength": 120 },
+        "altText": { "type": "string", "maxLength": 300 },
+        "mediaType": { "type": "string", "enum": ["image", "carousel", "video", "reel"] },
+        "mediaItems": { "type": "array" },
+        "hashtags": { "type": "array" },
+        "mentions": { "type": "array" },
+        "taggedUsers": { "type": "array" },
+        "audioTitle": { "type": "string", "maxLength": 120 },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "savesCount": { "type": "integer" },
+        "isDraft": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorId", "authorUsername", "isAuthorPrivate", "caption", "mediaType", "mediaItems", "hashtags", "likesCount", "commentsCount", "isDraft", "createdAt", "updatedAt"]
+    },
+    "PostMedia": {
+      "title": "PostMedia",
+      "description": "Uploaded media file index metadata",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "url": { "type": "string", "maxLength": 500 },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "fileSize": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "url", "mediaType", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Post comment",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "postId": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorUsername": { "type": "string", "maxLength": 30 },
+        "authorPhoto": { "type": "string", "maxLength": 500 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "likesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "postId", "authorId", "authorUsername", "text", "likesCount", "createdAt"]
+    },
+    "CommentReply": {
+      "title": "CommentReply",
+      "description": "Reply to a comment",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "commentId": { "type": "string", "maxLength": 128 },
+        "postId": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorUsername": { "type": "string", "maxLength": 30 },
+        "authorPhoto": { "type": "string", "maxLength": 500 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "commentId", "postId", "authorId", "authorUsername", "text", "createdAt"]
+    },
+    "LikeRecord": {
+      "title": "LikeRecord",
+      "description": "Single user like record keyed by uid",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "24-hour story or highlight item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorUsername": { "type": "string", "maxLength": 30 },
+        "authorPhoto": { "type": "string", "maxLength": 500 },
+        "isAuthorPrivate": { "type": "boolean" },
+        "mediaUrl": { "type": "string", "maxLength": 500 },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "textOverlay": { "type": "string", "maxLength": 300 },
+        "sticker": { "type": "string", "maxLength": 64 },
+        "musicTitle": { "type": "string", "maxLength": 120 },
+        "location": { "type": "string", "maxLength": 120 },
+        "filterName": { "type": "string", "maxLength": 40 },
+        "durationSec": { "type": "integer" },
+        "isHighlight": { "type": "boolean" },
+        "highlightTitle": { "type": "string", "maxLength": 60 },
+        "mentions": { "type": "array" },
+        "hashtags": { "type": "array" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorId", "authorUsername", "isAuthorPrivate", "mediaUrl", "mediaType", "durationSec", "isHighlight", "createdAt"]
+    },
+    "StoryView": {
+      "title": "StoryView",
+      "description": "Story view record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "viewerUsername": { "type": "string", "maxLength": 30 },
+        "viewedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "viewedAt"]
+    },
+    "StoryReaction": {
+      "title": "StoryReaction",
+      "description": "Story reaction record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "emoji": { "type": "string", "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "emoji", "createdAt"]
+    },
+    "FollowEdge": {
+      "title": "FollowEdge",
+      "description": "Follower/following graph edge",
+      "type": "object",
+      "properties": {
+        "followerUid": { "type": "string", "maxLength": 128 },
+        "targetUid": { "type": "string", "maxLength": 128 },
+        "username": { "type": "string", "maxLength": 30 },
+        "fullName": { "type": "string", "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerUid", "targetUid", "createdAt"]
+    },
+    "FollowRequest": {
+      "title": "FollowRequest",
+      "description": "Private account follow request",
+      "type": "object",
+      "properties": {
+        "requesterUid": { "type": "string", "maxLength": 128 },
+        "targetUid": { "type": "string", "maxLength": 128 },
+        "requesterUsername": { "type": "string", "maxLength": 30 },
+        "requesterName": { "type": "string", "maxLength": 80 },
+        "requesterPhoto": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requesterUid", "targetUid", "status", "createdAt", "updatedAt"]
+    },
+    "Collection": {
+      "title": "Collection",
+      "description": "Saved posts collection",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "coverUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "createdAt", "updatedAt"]
+    },
+    "SavedPost": {
+      "title": "SavedPost",
+      "description": "User saved post reference",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "collectionId": { "type": "string", "maxLength": 128 },
+        "savedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "ownerId", "savedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notification item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "recipientId": { "type": "string", "maxLength": 128 },
+        "actorId": { "type": "string", "maxLength": 128 },
+        "actorUsername": { "type": "string", "maxLength": 30 },
+        "actorPhoto": { "type": "string", "maxLength": 500 },
+        "type": { "type": "string", "enum": ["follow", "follow_request", "like", "comment", "reply", "mention", "story", "message", "security"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "message": { "type": "string", "maxLength": 300 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "recipientId", "actorId", "type", "message", "isRead", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "1-to-1 private conversation",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "participantIds": { "type": "array" },
+        "lastMessage": { "type": "string", "maxLength": 500 },
+        "lastSenderId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "participantIds", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Direct message inside a conversation",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "convId": { "type": "string", "maxLength": 128 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "text": { "type": "string", "maxLength": 2000 },
+        "mediaUrl": { "type": "string", "maxLength": 500 },
+        "mediaType": { "type": "string", "enum": ["text", "image", "video"] },
+        "seenBy": { "type": "array" },
+        "deletedForAll": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "convId", "senderId", "mediaType", "seenBy", "createdAt"]
+    },
+    "Hashtag": {
+      "title": "Hashtag",
+      "description": "Aggregated hashtag counter",
+      "type": "object",
+      "properties": {
+        "tag": { "type": "string", "maxLength": 60 },
+        "postsCount": { "type": "integer" },
+        "lastUsedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tag", "postsCount", "lastUsedAt"]
+    },
+    "PostHashtag": {
+      "title": "PostHashtag",
+      "description": "Post-to-hashtag index record",
+      "type": "object",
+      "properties": {
+        "tag": { "type": "string", "maxLength": 60 },
+        "postId": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tag", "postId", "authorId", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "User safety report",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "reporterId": { "type": "string", "maxLength": 128 },
+        "targetType": { "type": "string", "enum": ["user", "post", "comment", "message", "problem"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "reason": { "type": "string", "maxLength": 120 },
+        "details": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["open", "reviewed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "reporterId", "targetType", "targetId", "reason", "status", "createdAt"]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "Blocked or muted user entry",
+      "type": "object",
+      "properties": {
+        "targetUid": { "type": "string", "maxLength": 128 },
+        "mode": { "type": "string", "enum": ["block", "mute"] },
+        "targetUsername": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetUid", "mode", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Help Center support request",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "maxLength": 80 },
+        "subject": { "type": "string", "maxLength": 140 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "category", "subject", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/profiles/{userId}": {
+      "schema": { "$ref": "#/entities/Profile" },
+      "description": "Public social profiles"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Owner-isolated PII records"
+    },
+    "/usernames/{username}": {
+      "schema": { "$ref": "#/entities/UsernameClaim" },
+      "description": "Unique username reservations"
+    },
+    "/settings/{userId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "Owner privacy and app settings"
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Feed posts and vertical reels"
+    },
+    "/post_media/{mediaId}": {
+      "schema": { "$ref": "#/entities/PostMedia" },
+      "description": "Uploaded media file index"
+    },
+    "/posts/{postId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/LikeRecord" },
+      "description": "Post likes keyed by userId"
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Comments on a post"
+    },
+    "/posts/{postId}/comments/{commentId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/LikeRecord" },
+      "description": "Comment likes keyed by userId"
+    },
+    "/posts/{postId}/comments/{commentId}/replies/{replyId}": {
+      "schema": { "$ref": "#/entities/CommentReply" },
+      "description": "Replies on a comment"
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "Stories and profile highlights"
+    },
+    "/stories/{storyId}/views/{userId}": {
+      "schema": { "$ref": "#/entities/StoryView" },
+      "description": "Story view tracking"
+    },
+    "/stories/{storyId}/reactions/{userId}": {
+      "schema": { "$ref": "#/entities/StoryReaction" },
+      "description": "Story reactions"
+    },
+    "/followers/{targetUid}/items/{followerUid}": {
+      "schema": { "$ref": "#/entities/FollowEdge" },
+      "description": "Followers of targetUid"
+    },
+    "/following/{followerUid}/items/{targetUid}": {
+      "schema": { "$ref": "#/entities/FollowEdge" },
+      "description": "Accounts followed by followerUid"
+    },
+    "/follow_requests/{targetUid}/requests/{requesterUid}": {
+      "schema": { "$ref": "#/entities/FollowRequest" },
+      "description": "Pending follow requests for private accounts"
+    },
+    "/collections/{userId}/items/{collectionId}": {
+      "schema": { "$ref": "#/entities/Collection" },
+      "description": "User saved collections"
+    },
+    "/saved_posts/{userId}/items/{postId}": {
+      "schema": { "$ref": "#/entities/SavedPost" },
+      "description": "Saved post references"
+    },
+    "/notifications/{userId}/items/{notifId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User notifications"
+    },
+    "/conversations/{convId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Private 1-to-1 conversations"
+    },
+    "/conversations/{convId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Messages inside conversation"
+    },
+    "/hashtags/{tag}": {
+      "schema": { "$ref": "#/entities/Hashtag" },
+      "description": "Hashtag counters"
+    },
+    "/post_hashtags/{docId}": {
+      "schema": { "$ref": "#/entities/PostHashtag" },
+      "description": "Post to hashtag mapping"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Safety reports"
+    },
+    "/blocked_users/{userId}/blocked/{targetUid}": {
+      "schema": { "$ref": "#/entities/BlockedUser" },
+      "description": "Owner-only blocked and muted users"
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Support center tickets"
+    }
+  }
+}

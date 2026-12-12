@@ -1,11 +1,30 @@
-<div align="center">
+# AI Viral Shorts Maker
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Turn long-form videos (MP4, MOV, WebM) into viral 9:16 vertical shorts with AI highlight detection, smart face-tracking crop, and animated captions.
 
-  <h1>Built with AI Studio</h2>
+## Requirements
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- Node.js 20+ (tested on Node 22)
+- FFmpeg & FFprobe (`ffmpeg` and `ffprobe` available in `PATH`)
+- A Gemini API key (`GEMINI_API_KEY`)
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Setup & Run
 
-</div>
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Configure environment variables:
+   ```bash
+   cp .env.example .env
+   # Set GEMINI_API_KEY in .env
+   ```
+3. Start development server on port 3000:
+   ```bash
+   npm run dev
+   ```
+4. Build for production:
+   ```bash
+   npm run build
+   npm start
+   ```
